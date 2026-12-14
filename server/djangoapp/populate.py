@@ -13,33 +13,36 @@ def initiate():
     car_make_instances = []
     for data in car_make_data:
         car_make_instances.append(
-            CarMake.objects.create(name=data['name'], description=data['description'])
+            CarMake.objects.create(
+                name=data['name'],
+                description=data['description'],
+            )
         )
 
-    # Create CarModel instances with the corresponding CarMake instances
+    # (name, type, index of the car make above, dealer id)
     car_model_data = [
-        {"name": "Pathfinder", "type": "SUV", "year": 2023, "car_make": car_make_instances[0], "dealer_id": 1},
-        {"name": "Qashqai", "type": "SUV", "year": 2023, "car_make": car_make_instances[0], "dealer_id": 2},
-        {"name": "XTRAIL", "type": "SUV", "year": 2023, "car_make": car_make_instances[0], "dealer_id": 3},
-        {"name": "A-Class", "type": "SUV", "year": 2023, "car_make": car_make_instances[1], "dealer_id": 4},
-        {"name": "C-Class", "type": "SUV", "year": 2023, "car_make": car_make_instances[1], "dealer_id": 5},
-        {"name": "E-Class", "type": "SUV", "year": 2023, "car_make": car_make_instances[1], "dealer_id": 6},
-        {"name": "A4", "type": "SUV", "year": 2023, "car_make": car_make_instances[2], "dealer_id": 7},
-        {"name": "A5", "type": "SUV", "year": 2023, "car_make": car_make_instances[2], "dealer_id": 8},
-        {"name": "A6", "type": "SUV", "year": 2023, "car_make": car_make_instances[2], "dealer_id": 9},
-        {"name": "Sorrento", "type": "SUV", "year": 2023, "car_make": car_make_instances[3], "dealer_id": 10},
-        {"name": "Carnival", "type": "SUV", "year": 2023, "car_make": car_make_instances[3], "dealer_id": 11},
-        {"name": "Cerato", "type": "Sedan", "year": 2023, "car_make": car_make_instances[3], "dealer_id": 12},
-        {"name": "Corolla", "type": "Sedan", "year": 2023, "car_make": car_make_instances[4], "dealer_id": 13},
-        {"name": "Camry", "type": "Sedan", "year": 2023, "car_make": car_make_instances[4], "dealer_id": 14},
-        {"name": "Kluger", "type": "SUV", "year": 2023, "car_make": car_make_instances[4], "dealer_id": 15},
+        ("Pathfinder", "SUV", 0, 1),
+        ("Qashqai", "SUV", 0, 2),
+        ("XTRAIL", "SUV", 0, 3),
+        ("A-Class", "SUV", 1, 4),
+        ("C-Class", "SUV", 1, 5),
+        ("E-Class", "SUV", 1, 6),
+        ("A4", "SUV", 2, 7),
+        ("A5", "SUV", 2, 8),
+        ("A6", "SUV", 2, 9),
+        ("Sorrento", "SUV", 3, 10),
+        ("Carnival", "SUV", 3, 11),
+        ("Cerato", "Sedan", 3, 12),
+        ("Corolla", "Sedan", 4, 13),
+        ("Camry", "Sedan", 4, 14),
+        ("Kluger", "SUV", 4, 15),
     ]
 
-    for data in car_model_data:
+    for name, car_type, make_index, dealer_id in car_model_data:
         CarModel.objects.create(
-            name=data['name'],
-            car_make=data['car_make'],
-            type=data['type'],
-            year=data['year'],
-            dealer_id=data['dealer_id'],
+            name=name,
+            car_make=car_make_instances[make_index],
+            type=car_type,
+            year=2023,
+            dealer_id=dealer_id,
         )

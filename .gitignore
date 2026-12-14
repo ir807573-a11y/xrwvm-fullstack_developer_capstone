@@ -128,3 +128,8 @@ dmypy.json
 # Pyre type checker
 .pyre/
 djangoenv/
+djangoenv/
+node_modules/
+__pycache__/
+*.pyc
+db.sqlite3
