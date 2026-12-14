@@ -1,0 +1,7 @@
+djangoenv
+frontend/node_modules
+database
+.git
+**/__pycache__
+*.pyc
+static
